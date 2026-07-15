@@ -17,18 +17,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class LoginTest extends BaseTest {
 
-	//LoginPage
+	//Initialize Login Page
     LoginPage loginPage;
 
     //Initialize Setup Method
     @BeforeAll
     void setUp() {
 
+        //Matching Chrome Browser Version
         WebDriverManager.chromedriver().setup();
-
         ChromeOptions options = new ChromeOptions();
 
-        //Disable Chrome BrowserPopup Message
+        //Disable Chrome Browser Popup Message
         options.setExperimentalOption("prefs", Map.of(
                 "credentials_enable_service", false,
                 "profile.password_manager_enabled", false,
@@ -42,11 +42,10 @@ public class LoginTest extends BaseTest {
         driver.manage().window().maximize();
         driver.get("https://www.saucedemo.com/");
 
-        //Call LoginPage 
         loginPage = new LoginPage(driver);
     }
 
-    //Initialize Login Test Flow
+    //Initialize Login Testflow Method
     @Test
     void loginTestFlow() {
 
@@ -57,6 +56,7 @@ public class LoginTest extends BaseTest {
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name")));
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("password")));
 
+            //Login Credentials
             loginPage.enterUsername("standard_user");
             loginPage.enterPassword("secret_sauce");
             loginPage.clickLogin();

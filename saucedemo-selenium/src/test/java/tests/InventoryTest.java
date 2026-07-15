@@ -16,18 +16,16 @@ import java.util.Map;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class InventoryTest extends BaseTest {
 
-	//LoginPage
+	//Initialize Login & Inventory Page
     LoginPage loginPage;
-    
-    //InventoryPage
     InventoryPage inventoryPage;
 
+    //Initialize SetUp Method
     @BeforeAll
     void setUp() {
 
-    	//Matching Chrome Version
+    	//Matching Chrome Browser Version
     	WebDriverManager.chromedriver().setup();
-
         ChromeOptions options = new ChromeOptions();
 
         //Disable Chrome Browser Popup Messsage
@@ -50,6 +48,7 @@ public class InventoryTest extends BaseTest {
         loginPage = new LoginPage(driver);
     }
 
+    //Initialize Inventory Testflow Method
     @Test
     void inventoryTestFlow() {
 
@@ -57,14 +56,16 @@ public class InventoryTest extends BaseTest {
         	
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
 
-            //LoginPage Credential
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name")));
+
+            //Login Credentials
             loginPage.enterUsername("standard_user");
             loginPage.enterPassword("secret_sauce");
             loginPage.clickLogin();
 
             wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/inventory.html"));
 
+            //Call Inventory Page
             inventoryPage = new InventoryPage(driver);
 
             //Add Single Product
@@ -75,7 +76,7 @@ public class InventoryTest extends BaseTest {
             inventoryPage.addMultipleProduct();
             takeScreenshot("4_Success_InventoryTestFlow_AddMultipleProduct");
 
-            //Remove single product
+            //Remove Single Product
             //inventoryPage.removeSingleProduct();
             //takeScreenshot("3_Success_InventoryTestFlow_RemoveSingleProduct");
 

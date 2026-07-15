@@ -22,21 +22,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class CheckoutTest extends BaseTest {
 
+    //Initialize Login Page, Inventory Page, Cart Page, Your Information Page & Checkout Page
     LoginPage loginPage;
     InventoryPage inventoryPage;
     CartPage cartPage;
     YourInformationPage yourInformationPage;
     CheckoutPage checkoutPage;
 
-    //method to setup
+    //Initialize SetUp Method
     @BeforeAll
     void setUp() {
 
-    	//initialize webdriver
+    	//Match Chrome Browser Version
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
 
-        //disable chrome browser popup messages
+        //Disable Chrome Browser Popup Message
         options.setExperimentalOption("prefs", Map.of(
                 "credentials_enable_service", false,
                 "profile.password_manager_enabled", false,
@@ -46,7 +47,7 @@ public class CheckoutTest extends BaseTest {
         
         options.addArguments("--disable-save-password-bubble");
 
-        //setup webdriver
+        //SetUp WebDriver
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         driver.get("https://www.saucedemo.com/");
@@ -54,7 +55,7 @@ public class CheckoutTest extends BaseTest {
         loginPage = new LoginPage(driver);
     }
 
-    //method to test checkout flow
+    //Initialize Navigate to Cart Testflow Method
     @Test
     void checkoutTestFlow() {
 
@@ -64,14 +65,14 @@ public class CheckoutTest extends BaseTest {
 
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name")));
 
-            //valid login credentials
+            //Login Credentials
             loginPage.enterUsername("standard_user");
             loginPage.enterPassword("secret_sauce");
             loginPage.clickLogin();
 
             wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/inventory.html"));
             
-            //call inventory and cart page 
+            //Call Inventory & Cart Page
             inventoryPage = new InventoryPage(driver);
             cartPage = new CartPage(driver);
             

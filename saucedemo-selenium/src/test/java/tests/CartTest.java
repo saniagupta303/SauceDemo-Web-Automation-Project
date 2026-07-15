@@ -4,7 +4,6 @@ import base.BaseTest;
 import pages.LoginPage;
 import pages.InventoryPage;
 import pages.CartPage;
-import pages.YourInformationPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
@@ -18,29 +17,22 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class YourInformationTest extends BaseTest {
+public class CartTest extends BaseTest {
 
-	//LoginPage
+	//Initialize Login Page, Inventory Page & Cart Page
     LoginPage loginPage;
-    
-    //InventoryPage
     InventoryPage inventoryPage;
-    
-    //CartPage
     CartPage cartPage;
-    
-    //YourInformationPage
-    YourInformationPage yourInformationPage;
 
+    //Initialize SetUp Method
     @BeforeAll
     void setUp() {
 
-    	//Match Chrome Browser Version
+        //Match Chrome Browser Version
     	WebDriverManager.chromedriver().setup();
-
         ChromeOptions options = new ChromeOptions();
         
-        //Disable Chrome Browser Popup Message
+        //Disable Chrome Browser Popup Messsage
         options.setExperimentalOption("prefs", Map.of(
                 "credentials_enable_service", false,
                 "profile.password_manager_enabled", false,
@@ -58,13 +50,14 @@ public class YourInformationTest extends BaseTest {
         loginPage = new LoginPage(driver);
     }
 
+    //Initialize Navigate to Cart Testflow Method
     @Test
-    void yourInformationTestFlow() {
+    void navigateToCartTestFlow() {
 
         try {
         	
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-            
+
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name")));
             
             //Login Credentials
@@ -74,64 +67,52 @@ public class YourInformationTest extends BaseTest {
 
             wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/inventory.html"));
 
-            //Call Inventory, Cart & Your Information Page
+            //Call Inventory & Cart Page
             inventoryPage = new InventoryPage(driver);
             cartPage = new CartPage(driver);
-            yourInformationPage = new YourInformationPage(driver);
-
-            //Add Single Product
-            inventoryPage.addSingleProduct();
-            //takeScreenshot("2_Success_InventoryTestFlow_AddSingleProduct");
             
+            //Add Single Product
+            //inventoryPage.addSingleProduct();
+            //takeScreenshot("2_Success_InventoryTestFlow_AddSingleProduct");
+
             //Add Multiple Product
-            //inventoryPage.addMultipleProduct();
-            //takeScreenshot("4_Success_InventoryTestFlow_AddMultipleProduct");
+            inventoryPage.addMultipleProduct();
+            takeScreenshot("4_Success_InventoryTestFlow_AddMultipleProduct");
 
             //Validate Cart Page Count
-            assertEquals(1, cartPage.getCartBadgeCount());
-            //assertEquals(2, cartPage.getCartBadgeCount());
-            //takeScreenshot("6_Success_ValidateCountForProduct");
-            
+            //assertEquals(1, cartPage.getCartBadgeCount());
+            assertEquals(2, cartPage.getCartBadgeCount());
+            takeScreenshot("6_Success_ValidateCountForProduct");
+
             //Navigate to Cart Page
             cartPage.navigateToCartPage();
             wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/cart.html"));
-            //takeScreenshot("7_Success_NavigateToCartTestFlow");
-
-            //Click Checkout Button
+            takeScreenshot("7_Success_NavigateToCartTestFlow");
+            
+            //Continue Shopping
+            //cartPage.clickContinueShopping();
+            //wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/inventory.html"));
+            //takeScreenshot("7.1_Success_NavigateToCartTestFlow_ContinueBtn");
+            
+            //Click Checkout
             cartPage.clickCheckout();
             wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/checkout-step-one.html"));
-            //takeScreenshot("7.2_Success_NavigateToCartTestFlow_CheckoutBtn");
-
-            //Fill Information Details
-            yourInformationPage.fillYourInformation("Jack", "Joseph", "560001");
-            takeScreenshot("8_Success_YourInformationTestFlow");
-
-            //Click Continue Button
-            //yourInformationPage.clickContinue();
-            //wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/checkout-step-two.html"));
-            //takeScreenshot("8.1_Success_YourInformationTestFlow_ContinueBtn");
-
-            //Navigate back to information page
-            //driver.navigate().back();
-
-            //Click Cancel Button
-            //yourInformationPage.clickCancel();
-            //wait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/cart.html"));
-            //takeScreenshot("8.2_Success_YourInformationTestFlow_CancelBtn");
-
+            takeScreenshot("7.2_Success_NavigateToCartTestFlow_CheckoutBtn");
         } 
         catch (Throwable e) {
         	
-            takeScreenshot("Fail_YourInformationTestFlow");
+            takeScreenshot("Fail_NavigateToCartTestFlow");
             
             throw e;
         }
     }
 
+    //WebDriver Exit
     @AfterAll
     void tearDown() {
         if (driver != null) {
+        	
             driver.quit();
         }
-    }
+    }   
 }
