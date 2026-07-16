@@ -24,7 +24,7 @@ This project is a web automation testing suite built for the **SauceDemo** e-com
   - Verify Count of Product in Cart
   - Continue Shopping Button
   - Checkout Button
-- **Your Information (Checkout Step One)**
+- **Your Information**
   - First Name Field
   - Last Name Field
   - Postal Code Field
@@ -75,17 +75,17 @@ SauceDemo-AutomationProject/
 ```
 
 ## Test Scenarios
-1. Verify user can login successfully with valid credentials.
-2. Verify user can add a single product to the cart from the Inventory Page.
-3. Verify user can add multiple product to the cart from the Inventory Page.
-4. Verify user can remove a single product from the cart.
-5. Verify user can remove multiple product from the cart.
-6. Verify the cart display the correct count of product.
-7. Verify the continue shopping button navigates back to the Inventory Page.
-8. Verify the checkout button navigates to the Your Information Page.
-9. Verify user can enter First Name, Last Name and Postal Code on the Your Information Page.
-10. Verify the continue button proceeds to the next checkout step.
-11. Verify the cancel button returns the user to the Cart Page.
+- Verify user can login successfully with valid credentials.
+- Verify user can add a single product to the cart from the Inventory Page.
+- Verify user can add multiple product to the cart from the Inventory Page.
+- Verify user can remove a single product from the cart.
+- Verify user can remove multiple product from the cart.
+- Verify the cart display the correct count of product.
+- Verify the continue shopping button navigates back to the Inventory Page.
+- Verify the checkout button navigates to the Your Information Page.
+- Verify user can enter First Name, Last Name and Postal Code on the Your Information Page.
+- Verify the continue button proceeds to the next checkout step.
+- Verify the cancel button returns the user to the Cart Page.
 
 ## Test Cases
 
